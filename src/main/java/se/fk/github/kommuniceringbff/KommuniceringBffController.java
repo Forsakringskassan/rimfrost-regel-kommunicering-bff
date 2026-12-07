@@ -1,10 +1,8 @@
 package se.fk.github.kommuniceringbff;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -14,22 +12,23 @@ import org.slf4j.LoggerFactory;
 import se.fk.github.kommuniceringbff.integration.InformationsaccessPublisher;
 import se.fk.github.kommuniceringbff.integration.KommuniceringClient;
 import se.fk.github.kommuniceringbff.model.BackendGetResponse;
-import se.fk.github.kommuniceringbff.model.KommuniceringsutfallRequest;
-import se.fk.github.kommuniceringbff.model.PatchTaskRequest;
-import se.fk.github.kommuniceringbff.model.UppgiftskommentarRequest;
 import se.fk.rimfrost.framework.bff.logging.LogContext;
-import se.fk.rimfrost.framework.regel.kommuniceringsutfall.jaxrsspec.controllers.generatedsource.model.PatchKommuniceringsutfallRequest;
-import se.fk.rimfrost.framework.regel.uppgiftskommentar.jaxrsspec.controllers.generatedsource.model.PatchUppgiftskommentarRequest;
-import se.fk.rimfrost.regel.kommunicering.jaxrsspec.controllers.generatedsource.model.PatchErsattningRequest;
+import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.KommuniceringBffControllerApi;
+import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.GetTaskResponse;
+import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.GetUppgiftsbeskrivningResponse;
+import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchKommuniceringsutfallRequest;
+import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchTaskRequest;
+import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchUppgiftskommentarRequest;
 
 import java.time.Instant;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 @Path("/api")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-public class KommuniceringBffController
+public class KommuniceringBffController implements KommuniceringBffControllerApi
 {
    private static final Logger LOGGER = LoggerFactory.getLogger(KommuniceringBffController.class);
 
@@ -38,6 +37,9 @@ public class KommuniceringBffController
 
    @Inject
    InformationsaccessPublisher informationsaccessPublisher;
+
+   @Inject
+   KommuniceringBffMapper mapper;
 
    @GET
    @Path("/health")
@@ -48,91 +50,91 @@ public class KommuniceringBffController
 
    @GET
    @Path("/task/{handlaggningId}")
-   public Response getTask(
-         @PathParam("handlaggningId") String handlaggningId)
+   public GetTaskResponse getTask(
+         @PathParam("handlaggningId") UUID handlaggningId)
    {
       LOGGER.debug("GET /api/task/{}", handlaggningId);
-      return withLogContext(handlaggningId, () -> {
-         BackendGetResponse response = backendClient.getData(handlaggningId);
-         informationsaccessPublisher.publish(handlaggningId, response);
-         return Response.ok(response.data()).build();
+      return withLogContext(handlaggningId.toString(), () -> {
+         BackendGetResponse backendResponse = backendClient.getData(handlaggningId);
+
+         if (backendResponse == null)
+         {
+            throw new WebApplicationException("Backend returned invalid response", 502);
+         }
+
+         var response = mapper.toGetTaskResponse(backendResponse.data());
+         informationsaccessPublisher.publish(handlaggningId.toString(), backendResponse);
+         return response;
       });
    }
 
    @PATCH
    @Path("/task/{handlaggningId}")
-   public Response patchTask(
-         @PathParam("handlaggningId") String handlaggningId,
+   public void patchTask(
+         @PathParam("handlaggningId") UUID handlaggningId,
          @Valid @NotNull PatchTaskRequest body)
    {
       LOGGER.debug("PATCH /api/task/{}", handlaggningId);
-      return withLogContext(handlaggningId, () -> {
-         PatchErsattningRequest backendBody = new PatchErsattningRequest()
-               .ersattningar(body.ersattningar())
-               .motivering(body.motivering());
-         backendClient.patchErsattningar(handlaggningId, backendBody);
-         return Response.noContent().build();
-      });
+      withLogContext(handlaggningId.toString(),
+            () -> backendClient.patchErsattningar(handlaggningId, mapper.toPatchErsattningRequest(body)));
    }
 
    @PATCH
    @Path("/task/{handlaggningId}/kommuniceringsutfall")
-   public Response patchKommuniceringsutfall(
-         @PathParam("handlaggningId") String handlaggningId,
-         @Valid @NotNull KommuniceringsutfallRequest body)
+   public void patchKommuniceringsutfall(
+         @PathParam("handlaggningId") UUID handlaggningId,
+         @Valid @NotNull PatchKommuniceringsutfallRequest body)
    {
       LOGGER.debug("PATCH /api/task/{}/kommuniceringsutfall", handlaggningId);
-      return withLogContext(handlaggningId, () -> {
-         backendClient.patchKommuniceringsutfall(handlaggningId,
-               new PatchKommuniceringsutfallRequest().utfall(body.utfall()));
-         return Response.noContent().build();
-      });
+      withLogContext(handlaggningId.toString(),
+            () -> backendClient.patchKommuniceringsutfall(handlaggningId, mapper.toPatchKommuniceringsutfallRequest(body)));
    }
 
    @PATCH
    @Path("/task/{handlaggningId}/uppgiftskommentar")
-   public Response patchUppgiftskommentar(
-         @PathParam("handlaggningId") String handlaggningId,
-         @Valid @NotNull UppgiftskommentarRequest body)
+   public void patchUppgiftskommentar(
+         @PathParam("handlaggningId") UUID handlaggningId,
+         @Valid @NotNull PatchUppgiftskommentarRequest body)
    {
       LOGGER.debug("PATCH /api/task/{}/uppgiftskommentar", handlaggningId);
-      return withLogContext(handlaggningId, () -> {
-         backendClient.patchUppgiftskommentar(handlaggningId,
-               new PatchUppgiftskommentarRequest().kommentar(body.kommentar()));
-         return Response.noContent().build();
-      });
+      withLogContext(handlaggningId.toString(),
+            () -> backendClient.patchUppgiftskommentar(handlaggningId, mapper.toPatchUppgiftskommentarRequest(body)));
    }
 
    @POST
    @Path("/task/{handlaggningId}/done")
    // No body, so a client sends no Content-Type; the class-level JSON @Consumes would answer 415
    @Consumes(MediaType.WILDCARD)
-   public Response taskDone(
-         @PathParam("handlaggningId") String handlaggningId)
+   public void taskDone(
+         @PathParam("handlaggningId") UUID handlaggningId)
    {
       LOGGER.debug("POST /api/task/{}/done", handlaggningId);
-      return withLogContext(handlaggningId, () -> {
-         backendClient.done(handlaggningId);
-         return Response.noContent().build();
-      });
+      withLogContext(handlaggningId.toString(), () -> backendClient.done(handlaggningId));
    }
 
    @GET
    @Path("/uppgiftsbeskrivning")
-   public Response getUppgiftsbeskrivning()
+   public GetUppgiftsbeskrivningResponse getUppgiftsbeskrivning()
    {
       LOGGER.debug("GET /api/uppgiftsbeskrivning");
-      JsonNode data = backendClient.getUppgiftsbeskrivning();
-      return Response.ok(data).build();
+      return mapper.toGetUppgiftsbeskrivningResponse(backendClient.getUppgiftsbeskrivning());
    }
 
    // Exceptions are left to propagate to the framework's GlobalExceptionMapper; this only
    // scopes the handlaggningId MDC key for the duration of the call.
-   private Response withLogContext(String handlaggningId, Supplier<Response> action)
+   private <T> T withLogContext(String handlaggningId, Supplier<T> action)
    {
       try (LogContext ignored = LogContext.put("handlaggningId", handlaggningId))
       {
          return action.get();
+      }
+   }
+
+   private void withLogContext(String handlaggningId, Runnable action)
+   {
+      try (LogContext ignored = LogContext.put("handlaggningId", handlaggningId))
+      {
+         action.run();
       }
    }
 }

@@ -22,7 +22,7 @@ med en motivering och markera uppgiften som klar.
 ### KOMBFF-FR-01 — Hämta underlag
 
 - **KOMBFF-FR-01.1** BFF:en ska hämta kund och ersättningar för ett handläggningsärende från regeltjänsten
-  och returnera dem enligt `GetDataResponse` i `rimfrost-regel-kommunicering-openapi`.
+  och returnera dem enligt `GetTaskResponse` i `rimfrost-regel-kommunicering-bff-openapi`.
 - **KOMBFF-FR-01.2** Hämtningen ska vara en GET. Alla uppgiftsanrop ska ta `handlaggningId` i sökvägen.
 
 ### KOMBFF-FR-02 — Uppdatera ersättningar
@@ -42,8 +42,8 @@ med en motivering och markera uppgiften som klar.
 
 ### KOMBFF-FR-05 — Validering och felhantering
 
-- **KOMBFF-FR-05.1** BFF:en ska svara 400 utan att anropa regeltjänsten när `handlaggningId` inte är ett
-  UUID, när `ersattningar` är tom, när `motivering` saknas, när en ersättning saknar ett
+- **KOMBFF-FR-05.1** BFF:en ska svara 404 utan att anropa regeltjänsten när `handlaggningId` inte är ett
+  UUID och 400 när `ersattningar` är tom, när `motivering` saknas, när en ersättning saknar ett
   obligatoriskt fält, när `utfall` saknas eller är okänt eller när `kommentar` saknas.
 - **KOMBFF-FR-05.2** Fel från regeltjänsten ska ge ett enhetligt felsvar utan interna feldetaljer.
 
