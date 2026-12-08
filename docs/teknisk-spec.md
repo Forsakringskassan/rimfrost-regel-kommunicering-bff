@@ -11,11 +11,12 @@ loggkontext och uppströms hälsokontroll kommer från `rimfrost-framework-bff`.
 
 ```text
 src/main/java/se/fk/github/kommuniceringbff
-├── KommuniceringBffController        # BFF-ändpunkter under /api
+├── KommuniceringBffController         # BFF-ändpunkter under /api
+├── KommuniceringBffMapper             # Översätter data mellan regeltjänstens och BFF:ens openapi
 ├── integration/KommuniceringClient    # REST-klient mot regeltjänsten
 ├── integration/InformationsaccessPublisher # Publicerar informationsaccess-event via ILogg
 ├── health/HealthCheckProducer         # Readiness mot regeltjänsten
-└── model/                             # Request-modeller, BackendGetResponse, HandlaggningIdFormat
+└── model/                             # Request-modeller, BackendGetResponse, BackendAnvandare, BackendInformationsaccess
 ```
 
 ## API
@@ -23,7 +24,7 @@ src/main/java/se/fk/github/kommuniceringbff
 | Metod | Sökväg | Anrop mot regeltjänsten | Beskrivning |
 |---|---|---|---|
 | GET | `/api/health` | – | Egen hälsokontroll |
-| GET | `/api/task/{handlaggningId}` | `GET /{handlaggningId}` | Hämtar kund och ersättningar (`GetDataResponse`) och publicerar informationsaccess-event |
+| GET | `/api/task/{handlaggningId}` | `GET /{handlaggningId}` | Hämtar kund och ersättningar (`GetTaskResponse`) och publicerar informationsaccess-event |
 | PATCH | `/api/task/{handlaggningId}` | `PATCH /{handlaggningId}` | Uppdaterar ersättningar med motivering (`PatchErsattningRequest`) |
 | PATCH | `/api/task/{handlaggningId}/kommuniceringsutfall` | `PATCH /kommuniceringsutfall/{handlaggningId}` | Registrerar kommuniceringsutfall (`PatchKommuniceringsutfallRequest`) |
 | PATCH | `/api/task/{handlaggningId}/uppgiftskommentar` | `PATCH /uppgiftskommentar/{handlaggningId}` | Sparar uppgiftskommentar (`PatchUppgiftskommentarRequest`) |

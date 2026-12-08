@@ -66,7 +66,7 @@ class KommuniceringBffControllerTest
          }""".formatted(BACKEND_DATA, UPPGIFT_ID, REGEL_ID, ANVANDARE_TYP_ID);
 
    private static final String UPDATE_ERSATTNING = """
-         {"ersattningId": "%s", "omfattning_procent": 50, "belopp": 250, "berakningsgrund": 2000,
+         {"ersattningId": "%s", "omfattningProcent": 50, "belopp": 250, "berakningsgrund": 2000,
           "beslutsutfall": "NEJ", "avslagsanledning": "Ej uppfyllt", "from": "2026-02-01", "tom": "2026-02-28"}"""
          .formatted(ERSATTNING_ID);
 
@@ -126,11 +126,11 @@ class KommuniceringBffControllerTest
             .get("/api/task/" + HANDLAGGNING_ID)
             .then()
             .statusCode(200)
-            .body("handlaggning_id", equalTo(HANDLAGGNING_ID))
+            .body("handlaggningId", equalTo(HANDLAGGNING_ID))
             .body("kund.fornamn", equalTo("Anna"))
             .body("kund.kon", equalTo("KVINNA"))
-            .body("ersattningar[0].ersattning_id", equalTo(ERSATTNING_ID))
-            .body("ersattningar[0].omfattning_procent", equalTo(100))
+            .body("ersattningar[0].ersattningId", equalTo(ERSATTNING_ID))
+            .body("ersattningar[0].omfattningProcent", equalTo(100))
             .body("ersattningar[0].beslutsutfall", equalTo("JA"))
             .body("ersattningar[0].avslagsanledning", nullValue())
             .body("ersattningar[0].from", equalTo("2026-02-01"))
@@ -286,7 +286,7 @@ class KommuniceringBffControllerTest
    void patchTask_returns400_whenErsattningMissesRequiredField()
    {
       String ersattningUtanBelopp = """
-            {"ersattningId": "%s", "omfattning_procent": 50, "berakningsgrund": 2000,
+            {"ersattningId": "%s", "omfattningProcent": 50, "berakningsgrund": 2000,
              "from": "2026-02-01", "tom": "2026-02-28"}""".formatted(ERSATTNING_ID);
 
       given()
