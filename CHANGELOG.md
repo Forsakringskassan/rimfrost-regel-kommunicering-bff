@@ -2,6 +2,14 @@
 
 Changelog of rimfrost-regel-kommunicering-bff.
 
+## 0.1.0 (2026-12-08)
+
+### Features
+
+-  Use openapi from rimfrost-regel-kommunicering-bff-openapi ([2250e](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-bff/commit/2250e55e8e23806) Lars Persson)  
+
+## rimfrost-1_3 (2026-11-23)
+
 ## 0.0.2 (2026-11-23)
 
 ### Bug Fixes
