@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-regel-kommunicering-bff.
 
+## 0.1.1 (2026-12-10)
+
+### Bug Fixes
+
+-  Reenable openapi quarkus indexing ([8c3c6](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-bff/commit/8c3c65954d5d9dd) Lars Persson)  
+
 ## 0.1.0 (2026-12-08)
 
 ### Features
