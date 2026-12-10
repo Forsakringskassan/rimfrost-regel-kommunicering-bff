@@ -22,19 +22,19 @@
     <dependency>
       <groupId>se.fk.rimfrost.regel.kommunicering</groupId>
       <artifactId>rimfrost-regel-kommunicering-openapi-jaxrs-spec</artifactId>
-      <version>0.1.0</version>
+      <version>0.1.2</version>
     </dependency>
 
     <dependency>
       <groupId>se.fk.rimfrost.framework.regel.kommuniceringsutfall</groupId>
       <artifactId>rimfrost-framework-regel-kommuniceringsutfall-openapi-jaxrs-spec</artifactId>
-      <version>0.0.1</version>
+      <version>0.0.2</version>
     </dependency>
 
     <dependency>
       <groupId>se.fk.rimfrost.framework.regel.uppgiftskommentar</groupId>
       <artifactId>rimfrost-framework-regel-uppgiftskommentar-openapi-jaxrs-spec</artifactId>
-      <version>0.0.2</version>
+      <version>0.0.3</version>
     </dependency>
 
     <dependency>
@@ -60,13 +60,13 @@
     <dependency>
       <groupId>se.fk.rimfrost.regel.kommunicering.bff</groupId>
       <artifactId>rimfrost-regel-kommunicering-bff-openapi-jaxrs-spec</artifactId>
-      <version>0.1.0</version>
+      <version>0.1.1</version>
     </dependency>
 
     <dependency>
       <groupId>se.fk.rimfrost.framework.regel.oul</groupId>
       <artifactId>rimfrost-framework-regel-oul-openapi-jaxrs-spec</artifactId>
-      <version>0.0.4</version>
+      <version>0.0.6</version>
     </dependency>
 
     <dependency>
