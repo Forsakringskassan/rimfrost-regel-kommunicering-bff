@@ -1,0 +1,16 @@
+<ruleset>
+  <rules>
+    <!-- 0.0.5 innehåller en breaking change för tjänster som använder rimfrost-framework-bff, se FKPOC-1682 -->
+    <rule groupId="se.fk.rimfrost.framework.bff" artifactId="rimfrost-framework-bff">
+      <ignoreVersions>
+        <ignoreVersion>0.0.5</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+    <!-- 0.2.0 tar bort Okant från Kommuniceringsutfall-enumen — kräver migrering av konsumenter, se FKPOC-1681 -->
+    <rule groupId="se.fk.rimfrost.regel.kommunicering.bff" artifactId="rimfrost-regel-kommunicering-bff-openapi-jaxrs-spec">
+      <ignoreVersions>
+        <ignoreVersion>0.2.0</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+  </rules>
+</ruleset>
