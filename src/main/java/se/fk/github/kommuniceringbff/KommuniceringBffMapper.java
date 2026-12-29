@@ -13,7 +13,6 @@ import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsou
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.Kund;
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchKommuniceringsutfallRequest;
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchTaskRequest;
-import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchUppgiftskommentarRequest;
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.UpdateErsattning;
 import se.fk.rimfrost.regel.kommunicering.jaxrsspec.controllers.generatedsource.model.GetDataResponse;
 import se.fk.rimfrost.regel.kommunicering.jaxrsspec.controllers.generatedsource.model.PatchErsattningRequest;
@@ -60,20 +59,6 @@ public class KommuniceringBffMapper
 
       var request = new se.fk.rimfrost.framework.regel.kommuniceringsutfall.jaxrsspec.controllers.generatedsource.model.PatchKommuniceringsutfallRequest();
       request.setUtfall(toKommuniceringsutfall(bffRequest.getUtfall()));
-
-      return request;
-   }
-
-   public se.fk.rimfrost.framework.regel.uppgiftskommentar.jaxrsspec.controllers.generatedsource.model.PatchUppgiftskommentarRequest toPatchUppgiftskommentarRequest(
-         PatchUppgiftskommentarRequest bffRequest)
-   {
-      if (bffRequest == null)
-      {
-         throw new BadRequestException("Null request is not supported");
-      }
-
-      var request = new se.fk.rimfrost.framework.regel.uppgiftskommentar.jaxrsspec.controllers.generatedsource.model.PatchUppgiftskommentarRequest();
-      request.setKommentar(bffRequest.getKommentar());
 
       return request;
    }

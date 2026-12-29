@@ -12,7 +12,6 @@ import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsou
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.Kon;
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchKommuniceringsutfallRequest;
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchTaskRequest;
-import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchUppgiftskommentarRequest;
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.UpdateErsattning;
 import se.fk.rimfrost.regel.kommunicering.jaxrsspec.controllers.generatedsource.model.GetDataResponse;
 
@@ -231,18 +230,6 @@ class KommuniceringBffMapperTest
       var request = mapper.toPatchKommuniceringsutfallRequest(bffRequest);
 
       assertEquals(expected, request.getUtfall());
-   }
-
-   @Test
-   @DisplayName("toPatchUppgiftskommentarRequest mappar kommentaren")
-   void toPatchUppgiftskommentarRequest_mapsKommentar()
-   {
-      var bffRequest = new PatchUppgiftskommentarRequest();
-      bffRequest.setKommentar("Kunden har ringt");
-
-      var request = mapper.toPatchUppgiftskommentarRequest(bffRequest);
-
-      assertEquals("Kunden har ringt", request.getKommentar());
    }
 
    @Test

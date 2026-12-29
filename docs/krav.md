@@ -52,11 +52,6 @@ med en motivering och markera uppgiften som klar.
 - **KOMBFF-FR-06.1** BFF:en ska skicka handläggarens kommuniceringsutfall till regeltjänsten enligt
   `PatchKommuniceringsutfallRequest` i `rimfrost-framework-regel-kommuniceringsutfall-openapi`.
 
-### KOMBFF-FR-07 — Uppgiftskommentar
-
-- **KOMBFF-FR-07.1** BFF:en ska skicka handläggarens kommentar till regeltjänsten enligt
-  `PatchUppgiftskommentarRequest` i `rimfrost-framework-regel-uppgiftskommentar-openapi`.
-
 ### KOMBFF-FR-08 — Informationsaccess
 
 - **KOMBFF-FR-08.1** Vid varje hämtning av underlag ska BFF:en publicera ett informationsaccess-event enligt

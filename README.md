@@ -38,7 +38,6 @@ Full build, as in CI but without the container image:
 | `GET` | `/api/task/{handlaggningId}` | `GET /{handlaggningId}` | Fetches kund and ersättningar. Returns the `data` part of the backend's response (`GetDataResponse`) and publishes an informationsaccess event. |
 | `PATCH` | `/api/task/{handlaggningId}` | `PATCH /{handlaggningId}` | Updates ersättningar. Body: `{"ersattningar": [UpdateErsattning], "motivering": "..."}`. Returns 204. |
 | `PATCH` | `/api/task/{handlaggningId}/kommuniceringsutfall` | `PATCH /kommuniceringsutfall/{handlaggningId}` | Registers the outcome of the kommunicering. Body: `{"utfall": "NekatBestridande" \| "AccepteratBestridande" \| "KundAccepterat"}`. Returns 204. |
-| `PATCH` | `/api/task/{handlaggningId}/uppgiftskommentar` | `PATCH /uppgiftskommentar/{handlaggningId}` | Saves the handläggare's comment on the task. Body: `{"kommentar": "..."}`. Returns 204. |
 | `POST` | `/api/task/{handlaggningId}/done` | `POST /{handlaggningId}/done` | Marks the task as done. No body. Returns 204. |
 | `GET` | `/api/uppgiftsbeskrivning` | `GET /utokadUppgiftsbeskrivning` | Fetches the extended task description. |
 | `GET` | `/api/health` | | Own liveness endpoint. |
