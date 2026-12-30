@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-regel-kommunicering-bff.
 
+## 0.2.1 (2026-12-30)
+
+### Bug Fixes
+
+-  bump rimfrost-framework-bff to 0.1.0 ([39b2f](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-bff/commit/39b2f8f3813a13b) Ulf Slunga)  
+
 ## 0.2.0 (2026-12-30)
 
 ### Features
