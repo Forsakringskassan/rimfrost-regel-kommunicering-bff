@@ -430,11 +430,9 @@ class KommuniceringBffControllerTest
    }
 
    @Test
-   @DisplayName("GET /api/uppgiftsbeskrivning returnerar 500 när anslutningen till backend bryts")
-   void getUppgiftsbeskrivning_returns500_whenBackendConnectionReset()
+   @DisplayName("GET /api/uppgiftsbeskrivning returnerar 502 när anslutningen till backend bryts")
+   void getUppgiftsbeskrivning_returns502_whenBackendConnectionReset()
    {
-      // See the same test in rimfrost-template-micro-fe-bff: a connection reset currently falls
-      // through to the framework's generic 500 branch rather than 502.
       WireMockTestResource.getServer().stubFor(get(urlEqualTo("/utokadUppgiftsbeskrivning"))
             .willReturn(aResponse().withFault(Fault.CONNECTION_RESET_BY_PEER)));
 
@@ -442,8 +440,8 @@ class KommuniceringBffControllerTest
             .when()
             .get("/api/uppgiftsbeskrivning")
             .then()
-            .statusCode(500)
-            .body("error", equalTo("Internal server error"));
+            .statusCode(502)
+            .body("error", equalTo("Upstream unavailable"));
    }
 
    @Test
