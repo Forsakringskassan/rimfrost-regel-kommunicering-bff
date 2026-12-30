@@ -4,7 +4,6 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 import se.fk.rimfrost.framework.regel.kommuniceringsutfall.jaxrsspec.controllers.generatedsource.model.PatchKommuniceringsutfallRequest;
-import se.fk.rimfrost.framework.regel.uppgiftskommentar.jaxrsspec.controllers.generatedsource.model.PatchUppgiftskommentarRequest;
 import se.fk.github.kommuniceringbff.model.BackendGetResponse;
 import se.fk.rimfrost.regel.kommunicering.jaxrsspec.controllers.generatedsource.model.PatchErsattningRequest;
 import se.fk.rimfrost.framework.regel.oul.jaxrsspec.controllers.generatedsource.model.GetUtokadUppgiftsbeskrivningResponse;
@@ -35,12 +34,6 @@ public interface KommuniceringClient
    void patchKommuniceringsutfall(
          @PathParam("handlaggningId") UUID handlaggningId,
          PatchKommuniceringsutfallRequest body);
-
-   @PATCH
-   @Path("/uppgiftskommentar/{handlaggningId}")
-   void patchUppgiftskommentar(
-         @PathParam("handlaggningId") UUID handlaggningId,
-         PatchUppgiftskommentarRequest body);
 
    @GET
    @Path("/utokadUppgiftsbeskrivning")

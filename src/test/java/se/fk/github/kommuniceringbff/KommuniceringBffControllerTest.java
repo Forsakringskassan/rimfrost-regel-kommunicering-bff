@@ -84,13 +84,6 @@ class KommuniceringBffControllerTest
             .formatted(utfall);
    }
 
-   private static String kommentarBody(String kommentar)
-   {
-      return """
-            {"kommentar": %s}"""
-            .formatted(kommentar);
-   }
-
    @Inject
    @Connector("smallrye-in-memory")
    InMemoryConnector inMemoryConnector;
@@ -378,57 +371,6 @@ class KommuniceringBffControllerTest
             .body(utfallBody("\"AccepteratBestridande\""))
             .when()
             .patch("/api/task/" + HANDLAGGNING_ID + "/kommuniceringsutfall")
-            .then()
-            .statusCode(500)
-            .body("error", equalTo("Upstream error"));
-   }
-
-   @Test
-   @DisplayName("PATCH /api/task/{handlaggningId}/uppgiftskommentar skickar kommentaren till backend och returnerar 204")
-   void patchUppgiftskommentar_forwardsKommentarAndReturns204()
-   {
-      WireMockTestResource.getServer().stubFor(patch(urlEqualTo("/uppgiftskommentar/" + HANDLAGGNING_ID))
-            .willReturn(aResponse().withStatus(204)));
-
-      given()
-            .contentType(ContentType.JSON)
-            .body(kommentarBody("\"Kunden har ringt\""))
-            .when()
-            .patch("/api/task/" + HANDLAGGNING_ID + "/uppgiftskommentar")
-            .then()
-            .statusCode(204);
-
-      WireMockTestResource.getServer().verify(patchRequestedFor(urlEqualTo("/uppgiftskommentar/" + HANDLAGGNING_ID))
-            .withRequestBody(equalToJson("{\"kommentar\": \"Kunden har ringt\"}")));
-   }
-
-   @Test
-   @DisplayName("PATCH /api/task/{handlaggningId}/uppgiftskommentar utan kommentar returnerar 400")
-   void patchUppgiftskommentar_returns400_whenKommentarIsMissing()
-   {
-      given()
-            .contentType(ContentType.JSON)
-            .body(kommentarBody("null"))
-            .when()
-            .patch("/api/task/" + HANDLAGGNING_ID + "/uppgiftskommentar")
-            .then()
-            .statusCode(400);
-
-      WireMockTestResource.getServer().verify(0, patchRequestedFor(anyUrl()));
-   }
-
-   @Test
-   @DisplayName("PATCH /api/task/{handlaggningId}/uppgiftskommentar returnerar 500 när backend fallerar")
-   void patchUppgiftskommentar_returns500_whenBackendFails()
-   {
-      WireMockTestResource.getServer().stubFor(patch(urlEqualTo("/uppgiftskommentar/" + HANDLAGGNING_ID))
-            .willReturn(aResponse().withStatus(500)));
-
-      given()
-            .contentType(ContentType.JSON)
-            .body(kommentarBody("\"kommentar\""))
-            .when()
-            .patch("/api/task/" + HANDLAGGNING_ID + "/uppgiftskommentar")
             .then()
             .statusCode(500)
             .body("error", equalTo("Upstream error"));

@@ -18,7 +18,6 @@ import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsou
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.GetUppgiftsbeskrivningResponse;
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchKommuniceringsutfallRequest;
 import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchTaskRequest;
-import se.fk.rimfrost.regel.kommunicering.bff.jaxrsspec.controllers.generatedsource.model.PatchUppgiftskommentarRequest;
 
 import java.time.Instant;
 import java.util.Map;
@@ -88,17 +87,6 @@ public class KommuniceringBffController implements KommuniceringBffControllerApi
       LOGGER.debug("PATCH /api/task/{}/kommuniceringsutfall", handlaggningId);
       withLogContext(handlaggningId.toString(),
             () -> backendClient.patchKommuniceringsutfall(handlaggningId, mapper.toPatchKommuniceringsutfallRequest(body)));
-   }
-
-   @PATCH
-   @Path("/task/{handlaggningId}/uppgiftskommentar")
-   public void patchUppgiftskommentar(
-         @PathParam("handlaggningId") UUID handlaggningId,
-         @Valid @NotNull PatchUppgiftskommentarRequest body)
-   {
-      LOGGER.debug("PATCH /api/task/{}/uppgiftskommentar", handlaggningId);
-      withLogContext(handlaggningId.toString(),
-            () -> backendClient.patchUppgiftskommentar(handlaggningId, mapper.toPatchUppgiftskommentarRequest(body)));
    }
 
    @POST

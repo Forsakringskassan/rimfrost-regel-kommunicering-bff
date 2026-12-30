@@ -27,7 +27,6 @@ src/main/java/se/fk/github/kommuniceringbff
 | GET | `/api/task/{handlaggningId}` | `GET /{handlaggningId}` | Hämtar kund och ersättningar (`GetTaskResponse`) och publicerar informationsaccess-event |
 | PATCH | `/api/task/{handlaggningId}` | `PATCH /{handlaggningId}` | Uppdaterar ersättningar med motivering (`PatchErsattningRequest`) |
 | PATCH | `/api/task/{handlaggningId}/kommuniceringsutfall` | `PATCH /kommuniceringsutfall/{handlaggningId}` | Registrerar kommuniceringsutfall (`PatchKommuniceringsutfallRequest`) |
-| PATCH | `/api/task/{handlaggningId}/uppgiftskommentar` | `PATCH /uppgiftskommentar/{handlaggningId}` | Sparar uppgiftskommentar (`PatchUppgiftskommentarRequest`) |
 | POST | `/api/task/{handlaggningId}/done` | `POST /{handlaggningId}/done` | Markerar uppgiften som klar, utan body |
 | GET | `/api/uppgiftsbeskrivning` | `GET /utokadUppgiftsbeskrivning` | Hämtar utökad uppgiftsbeskrivning |
 
@@ -35,9 +34,8 @@ Alla uppgiftsanrop tar `handlaggningId` i sökvägen, som regeltjänsten, och l�
 frontend → BFF → regeltjänst. BFF:en validerar att `handlaggningId` är ett UUID. `Authorization` vidarebefordras
 till regeltjänsten av `rimfrost-framework-bff`, och regeltjänsten nekar anrop utan giltig token.
 
-Modellerna för kommuniceringsutfall och uppgiftskommentar kommer från
-`rimfrost-framework-regel-kommuniceringsutfall-openapi-jaxrs-spec` och
-`rimfrost-framework-regel-uppgiftskommentar-openapi-jaxrs-spec`. Regeltjänsten exponerar dem via
+Modellen för kommuniceringsutfall kommer från
+`rimfrost-framework-regel-kommuniceringsutfall-openapi-jaxrs-spec`. Regeltjänsten exponerar den via
 `rimfrost-framework-regel-kommunicering`.
 
 ## Kafka-integration
