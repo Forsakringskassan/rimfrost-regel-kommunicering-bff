@@ -44,7 +44,7 @@ med en motivering och markera uppgiften som klar.
 
 - **KOMBFF-FR-05.1** BFF:en ska svara 404 utan att anropa regeltjänsten när `handlaggningId` inte är ett
   UUID och 400 när `ersattningar` är tom, när `motivering` saknas, när en ersättning saknar ett
-  obligatoriskt fält, när `utfall` saknas eller är okänt eller när `kommentar` saknas.
+  obligatoriskt fält eller när `utfall` saknas eller är okänt.
 - **KOMBFF-FR-05.2** Fel från regeltjänsten ska ge ett enhetligt felsvar utan interna feldetaljer.
 
 ### KOMBFF-FR-06 — Kommuniceringsutfall
