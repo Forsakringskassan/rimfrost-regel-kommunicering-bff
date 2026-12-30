@@ -2,6 +2,22 @@
 
 Changelog of rimfrost-regel-kommunicering-bff.
 
+## 0.2.0 (2026-12-30)
+
+### Features
+
+-  ta bort PATCH uppgiftskommentar, motiveringen sparas redan som uppgiftens kommentar via PATCH /api/task (FKPOC-1555) ([c35cf](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-bff/commit/c35cf7de47230a3) julolsso)  
+-  lägg till dep-check workflow för interna beroenden ([66628](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-bff/commit/666289e3691b540) Ulf Slunga)  
+-  lägg till dep-check workflow för interna beroenden ([f0abb](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-bff/commit/f0abbd075f2fd08) Ulf Slunga)  
+-  lägg till dep-check workflow för interna beroenden ([b4bfa](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-bff/commit/b4bfa993c0027f6) Ulf Slunga)  
+
+### Bug Fixes
+
+-  migrate to rimfrost-regel-kommunicering-bff-openapi-jaxrs-spec 0.2.0 (FKPOC-1681) ([9656b](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-bff/commit/9656b3915be72e6) Ulf Slunga)  
+
+### Other changes
+
+
 ## 0.1.1 (2026-12-10)
 
 ### Bug Fixes
